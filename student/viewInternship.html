@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Apply for Internships - Campus Connect</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --info: #2196f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--light);
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .animated-bg .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" fill="%23ffffff10"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" /></svg>');
+            background-size: 1200px 100px;
+            animation: wave 25s linear infinite;
+        }
+
+        .animated-bg .wave:nth-child(2) {
+            animation-delay: -5s;
+            opacity: 0.5;
+        }
+
+        .animated-bg .wave:nth-child(3) {
+            animation-delay: -10s;
+            opacity: 0.3;
+        }
+
+        @keyframes wave {
+            0% {
+                background-position-x: 0;
+            }
+
+            100% {
+                background-position-x: 1200px;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(30, 30, 60, 0.95);
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 0.05em;
+            color: var(--light) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: var(--accent);
+        }
+
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem !important;
+            border-radius: 30px;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--accent) !important;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Internships Section */
+        .internships-section {
+            padding: 5rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .internships-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            max-width: 1200px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .section-heading {
+            font-weight: 700;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-subheading {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .internships-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .internships-table th {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--light);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .internships-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .internships-table tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .apply-btn {
+            background: linear-gradient(45deg, var(--accent), #ff4081);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #ff4081, var(--accent));
+        }
+
+        .apply-btn:disabled {
+            background: rgba(255, 255, 255, 0.3);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Error and Success Messages */
+        .alert {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease both;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-heading {
+                font-size: 2rem;
+            }
+
+            .section-subheading {
+                font-size: 1rem;
+            }
+
+            .internships-container {
+                padding: 1.5rem;
+                width: 95%;
+            }
+
+            .internships-table th,
+            .internships-table td {
+                font-size: 0.9rem;
+                padding: 0.8rem;
+            }
+
+            .internships-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/student/home.html">
+                <i class="fas fa-graduation-cap"></i> Campus Connect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"><i class="fas fa-bars text-light"></i></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/student/AddProfile.html">Create Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/student/viewLearningContent.html">Learning Content</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/student/viewJobs.html">Apply Drive</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/student/apply_internship.html">Apply Internship</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout.html">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Internships Section -->
+    <section class="internships-section">
+        <div class="internships-container fade-in">
+            <h4 class="section-heading">Campus Internship Opportunities</h4>
+            <p class="section-subheading">Explore and apply for exciting internship opportunities from top companies.
+            </p>
+            <div id="alert-message" class="alert"></div>
+            <table class="internships-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Subject</th>
+                        <th scope="col">Fees</th>
+                        <th scope="col">Duration</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="internships-table-body">
+                    <!-- Dynamic content will be populated here -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fetch internship listings from API
+        async function fetchInternshipListings() {
+            const alertMessage = document.getElementById('alert-message');
+            const tableBody = document.getElementById('internships-table-body');
+            alertMessage.style.display = 'none';
+            alertMessage.classList.remove('alert-error', 'alert-success');
+
+            // Check if student data exists in localStorage
+            const studentData = localStorage.getItem('studentData');
+            let studentId = null;
+            if (studentData) {
+                try {
+                    studentId = JSON.parse(studentData).id;
+                } catch (e) {
+                    console.error('Error parsing studentData:', e);
+                }
+            }
+
+            if (!studentId) {
+                alertMessage.style.display = 'block';
+                alertMessage.classList.add('alert-error');
+                alertMessage.textContent = 'Please log in to apply for internships.';
+                return;
+            }
+
+            try {
+                const response = await fetch('http://localhost:8080/api/company/viewInternship', {
+                    method: 'GET'
+                });
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    tableBody.innerHTML = ''; // Clear existing rows
+                    result.internships.forEach((internship, index) => {
+                        const row = document.createElement('tr');
+                        row.classList.add('fade-in');
+                        row.style.animationDelay = `${index * 0.2}s`;
+                        row.innerHTML = `
+                            <td>${internship.subject || 'N/A'}</td>
+                            <td>${internship.fees || 'N/A'}</td>
+                            <td>${internship.duration || 'N/A'}</td>
+                            <td><button class="apply-btn" data-internship-id="${internship.id || ''}">Apply For Internship</button></td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+
+                    // Add event listeners to apply buttons
+                    document.querySelectorAll('.apply-btn').forEach(button => {
+                        button.addEventListener('click', async function () {
+                            const internshipId = this.getAttribute('data-internship-id');
+                            this.disabled = true; // Disable button to prevent multiple clicks
+                            alertMessage.style.display = 'none';
+                            alertMessage.classList.remove('alert-error', 'alert-success');
+
+                            try {
+                                const response = await fetch(`http://localhost:8080/api/studentProfile/applyInternship/${internshipId}?studentId=${studentId}`, {
+                                    method: 'GET'
+                                });
+                                const result = await response.json();
+
+                                alertMessage.style.display = 'block';
+                                if (response.ok && result.success) {
+                                    alertMessage.classList.add('alert-success');
+                                    alertMessage.textContent = result.message || `Successfully applied for internship ID ${internshipId}!`;
+                                } else {
+                                    alertMessage.classList.add('alert-error');
+                                    alertMessage.textContent = result.error || 'Failed to apply for the internship.';
+                                    this.disabled = false; // Re-enable button on failure
+                                }
+                            } catch (error) {
+                                alertMessage.style.display = 'block';
+                                alertMessage.classList.add('alert-error');
+                                alertMessage.textContent = 'An error occurred: ' + error.message;
+                                this.disabled = false; // Re-enable button on error
+                            }
+                        });
+                    });
+                } else {
+                    alertMessage.style.display = 'block';
+                    alertMessage.classList.add('alert-error');
+                    alertMessage.textContent = result.error || 'Failed to load internship listings.';
+                }
+            } catch (error) {
+                alertMessage.style.display = 'block';
+                alertMessage.classList.add('alert-error');
+                alertMessage.textContent = 'An error occurred: ' + error.message;
+            }
+        }
+
+        // Load internship listings on page load
+        window.addEventListener('load', fetchInternshipListings);
+    </script>
+</body>
+
+</html>

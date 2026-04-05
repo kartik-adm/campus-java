@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Officer - Student PDF Chatbot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50">
+  <div class="max-w-3xl mx-auto p-6">
+    <div class="bg-white rounded-xl shadow p-6">
+      <h1 class="text-2xl font-semibold">Placement Officer Chatbot</h1>
+      <p class="text-slate-600 mt-1">
+        Ask for a student PDF by <b>email</b> or <b>id</b>.
+      </p>
+
+      <div class="mt-4 grid grid-cols-1 gap-3">
+        <label class="text-sm font-medium text-slate-700">Backend Base URL</label>
+        <input id="baseUrl" class="border rounded-lg px-3 py-2" placeholder="http://localhost:8080" />
+        <div id="hint" class="text-xs text-slate-500"></div>
+
+        <label class="text-sm font-medium text-slate-700">API Key (matches <code>placement.chatbot.apiKey</code>)</label>
+        <input id="apiKey" class="border rounded-lg px-3 py-2" value="placement" />
+
+        <label class="text-sm font-medium text-slate-700 mt-2">Message</label>
+        <div class="flex gap-2">
+          <input id="msg" class="flex-1 border rounded-lg px-3 py-2" placeholder="pdf for student email: abc@gmail.com" />
+          <button id="send" class="bg-slate-900 text-white rounded-lg px-4 py-2">Send</button>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <div class="text-sm font-semibold text-slate-700 mb-2">Chat</div>
+        <div id="chat" class="border rounded-lg p-3 bg-slate-50 min-h-[160px] space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const chat = document.getElementById('chat');
+    const msg = document.getElementById('msg');
+    const apiKey = document.getElementById('apiKey');
+    const baseUrl = document.getElementById('baseUrl');
+    const hint = document.getElementById('hint');
+    const send = document.getElementById('send');
+
+    function addLine(who, text) {
+      const el = document.createElement('div');
+      el.className = 'text-sm';
+      el.innerHTML = `<span class="font-semibold">${who}:</span> <span class="whitespace-pre-wrap">${text}</span>`;
+      chat.appendChild(el);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function normalizeBase() {
+      const raw = (baseUrl.value || '').trim().replace(/\/+$/, '');
+      if (raw) return raw;
+      // If served from Spring Boot, empty base works (same-origin). If opened via file://, empty base breaks.
+      if (location.protocol === 'file:') return 'http://localhost:8080';
+      return '';
+    }
+
+    async function downloadPdf(url) {
+      const base = normalizeBase();
+      const full = (base || '') + url;
+      const res = await fetch(full, {
+        method: 'GET',
+        headers: { 'X-Placement-ApiKey': apiKey.value }
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => '');
+        throw new Error(`Download failed (${res.status}). ${txt}`.trim());
+      }
+      const blob = await res.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = 'student.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+    }
+
+    async function doSend() {
+      const text = msg.value.trim();
+      if (!text) return;
+      addLine('You', text);
+      msg.value = '';
+
+      const base = normalizeBase();
+      const res = await fetch((base || '') + '/api/placement/chat', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Placement-ApiKey': apiKey.value
+        },
+        body: JSON.stringify({ message: text })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        addLine('Bot', data.error || data.reply || 'Request failed');
+        return;
+      }
+
+      addLine('Bot', data.reply || 'OK');
+      if (data.downloadUrl) {
+        const btn = document.createElement('button');
+        btn.textContent = 'Download PDF';
+        btn.className = 'inline-flex items-center text-sm mt-1 bg-blue-700 text-white rounded-md px-3 py-1.5';
+        btn.addEventListener('click', async () => {
+          try {
+            await downloadPdf(data.downloadUrl);
+          } catch (e) {
+            addLine('Bot', (e && e.message) ? e.message : 'Download failed');
+          }
+        });
+
+        const wrap = document.createElement('div');
+        wrap.className = 'text-sm';
+        wrap.appendChild(btn);
+        chat.appendChild(wrap);
+      }
+    }
+
+    send.addEventListener('click', doSend);
+    msg.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doSend();
+    });
+
+    if (location.protocol === 'file:') {
+      hint.textContent = 'Tip: You opened this page as a file. Set Backend Base URL (defaulting to http://localhost:8080) and make sure the backend is running.';
+    } else {
+      hint.textContent = 'If this page is served by the backend, leave Backend Base URL empty (same-origin).';
+    }
+
+    addLine('Bot', 'Example: "pdf for student email: abc@gmail.com" or "generate pdf for student id: 65c9f0abcdef123456789012"');
+  </script>
+</body>
+</html>
+

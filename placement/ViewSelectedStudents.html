@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>View Selected Students - Campus Connect</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4e54c8;
+            --secondary: #8f94fb;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --info: #2196f3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+            color: var(--light);
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .animated-bg .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" fill="%23ffffff10"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" /></svg>');
+            background-size: 1200px 100px;
+            animation: wave 25s linear infinite;
+        }
+
+        .animated-bg .wave:nth-child(2) {
+            animation-delay: -5s;
+            opacity: 0.5;
+        }
+
+        .animated-bg .wave:nth-child(3) {
+            animation-delay: -10s;
+            opacity: 0.3;
+        }
+
+        @keyframes wave {
+            0% {
+                background-position-x: 0;
+            }
+            100% {
+                background-position-x: 1200px;
+            }
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(30, 30, 60, 0.95);
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 0.05em;
+            color: var(--light) !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: var(--accent);
+        }
+
+        .nav-link {
+            color: var(--light) !important;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem !important;
+            border-radius: 30px;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            color: var(--accent) !important;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .main-heading {
+            font-weight: 900;
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .subheading {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        /* Applications Section */
+        .applications-section {
+            padding: 5rem 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .applications-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            max-width: 1200px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .section-heading {
+            font-weight: 700;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-subheading {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .applications-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .applications-table th {
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--light);
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        .applications-table td {
+            padding: 1rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        .applications-table tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .selected-status {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Error and Success Messages */
+        .alert {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--success);
+        }
+
+        .alert-error {
+            background: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease both;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-heading {
+                font-size: 2rem;
+            }
+
+            .section-subheading {
+                font-size: 1rem;
+            }
+
+            .applications-container {
+                padding: 1.5rem;
+                width: 95%;
+            }
+
+            .applications-table th,
+            .applications-table td {
+                font-size: 0.9rem;
+                padding: 0.8rem;
+            }
+
+            .applications-table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/placement/placementHome.html">
+                <i class="fas fa-graduation-cap"></i> Campus Connect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"><i class="fas fa-bars text-light"></i></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/placement/checkProfile.html">Check Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/placement/AddLearning.html">Learning Content</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/placement/ViewSelectedStudents.html">Selected Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/placement/previousHistory.html">Previous History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/index.html">Logout</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="main-heading mt-5">View Selected Students</h1>
+                <p class="subheading">
+                    Monitor students who have been selected for jobs and internships.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section class="applications-section">
+        <div class="applications-container fade-in">
+            <h4 class="section-heading">Selected Applications</h4>
+            <p class="section-subheading">View details of selected student applications.</p>
+            <div id="alert-message" class="alert"></div>
+            <div class="table-responsive">
+                <table class="applications-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Student Name</th>
+                            <th scope="col">Job Title</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">Domain</th>
+                            <th scope="col">Company Name</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Location</th>
+                            <th scope="col">Student Email</th>
+                            <th scope="col">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applications-table-body">
+                        <!-- Dynamic content will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Fetch selected students from API
+        async function fetchSelectedStudents() {
+            const alertMessage = document.getElementById('alert-message');
+            const tableBody = document.getElementById('applications-table-body');
+            alertMessage.style.display = 'none';
+            alertMessage.classList.remove('alert-error', 'alert-success');
+
+            try {
+                const response = await fetch('http://localhost:8080/api/students/selected', {
+                    method: 'GET'
+                });
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    tableBody.innerHTML = ''; // Clear existing rows
+                    (result.applications || []).forEach((application, index) => {
+                        const row = document.createElement('tr');
+                        row.classList.add('fade-in');
+                        row.style.animationDelay = `${index * 0.2}s`;
+                        const status = application.status || 'selected';
+                        row.innerHTML = `
+                            <td>${application.studentName || 'N/A'}</td>
+                            <td>${application.jobTitle || 'N/A'}</td>
+                            <td>${application.description || 'N/A'}</td>
+                            <td>${application.domain || 'N/A'}</td>
+                            <td>${application.companyName || 'N/A'}</td>
+                            <td>${application.department || 'N/A'}</td>
+                            <td>${application.location || 'N/A'}</td>
+                            <td>${application.email || 'N/A'}</td>
+                            <td>
+                                <span class="selected-status">Selected</span>
+                            </td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                } else {
+                    alertMessage.style.display = 'block';
+                    alertMessage.classList.add('alert-error');
+                    alertMessage.textContent = result.error || 'Failed to load selected students.';
+                }
+            } catch (error) {
+                alertMessage.style.display = 'block';
+                alertMessage.classList.add('alert-error');
+                alertMessage.textContent = 'An error occurred: ' + error.message;
+            }
+        }
+
+        // Load selected students on page load
+        window.addEventListener('load', fetchSelectedStudents);
+    </script>
+</body>
+</html>
